@@ -34,7 +34,7 @@ def get_departments(
 ):
     return db.query(Department).offset(skip).limit(limit).all()
 
-@router.get('{id}', response_model=DepartmentResponse)
+@router.get('/{id}', response_model=DepartmentResponse)
 def get_department(
         id:int,
         db: Session = Depends(get_db),
