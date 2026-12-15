@@ -99,10 +99,10 @@ class Payroll(Base):
     month = Column(Integer, nullable=False)
     year = Column(Integer, nullable=False)
     basic_salary = Column(Numeric(10, 2), nullable=False)
-    allowances = Column(Numeric(10, 2), default=0)
+    bonuses = Column(Numeric(10, 2), default=0)
     deductions = Column(Numeric(10, 2), default=0)
     net_salary = Column(Numeric(10, 2), nullable=False)
-    payment_status = Column(String, default="PENDING")  # PENDING, PAID, FAILED
+    status = Column(String, default="PENDING")  # PENDING, PAID, FAILED
 
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
