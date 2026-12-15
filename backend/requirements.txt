@@ -5,3 +5,7 @@ python-dotenv
 python-jose
 bcrypt
 fastapi
+uvicorn
+psycopg2-binary
+python-multipart
+email-validator
