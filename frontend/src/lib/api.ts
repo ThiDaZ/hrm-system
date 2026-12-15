@@ -4,9 +4,12 @@ export const api = {
     async request(endpoint: string, options: RequestInit) {
         const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
-        const headers: HeadersInit = {
-            "Content-Type": "application/json",
-            ...(options.headers || {})
+        // file uploads must not get a JSON content type; the browser sets the multipart boundary itself
+        const isMultipart = typeof FormData !== "undefined" && options.body instanceof FormData;
+
+        const headers: Record<string, string> = {
+            ...(isMultipart ? {} : { "Content-Type": "application/json" }),
+            ...((options.headers as Record<string, string>) || {})
         }
 
         if (token){
