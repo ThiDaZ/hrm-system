@@ -29,7 +29,7 @@ export default function RegisterPage() {
         setError("");
 
         try {
-            await api.post("/auth/register", formData);
+            await api.post("auth/register", formData);
             // on success, redirect to login
             router.push("/login");
         } catch (err: any) {
