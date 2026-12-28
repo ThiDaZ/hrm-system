@@ -1,11 +1,11 @@
 
-sqlalchemy
+sqlalchemy>=2.1
 pydantic
 python-dotenv
 python-jose
 bcrypt
 fastapi
 uvicorn
-psycopg2-binary
+psycopg[binary]
 python-multipart
 email-validator

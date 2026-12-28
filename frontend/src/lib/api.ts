@@ -26,6 +26,11 @@ export const api = {
             throw new Error(errorData.detail || "An error occurred");
         }
 
+        // 204 No Content (e.g. deletes) has no body to parse
+        if (response.status === 204) {
+            return null;
+        }
+
         return response.json();
     },
 

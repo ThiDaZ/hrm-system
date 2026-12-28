@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from typing import List
 
 from app.db.database import get_db
-from app.models.models import Department, User
+from app.models.models import Department, Employee, Position, User
 from app.schemas.department import DepartmentCreate, DepartmentUpdate, DepartmentResponse
 from app.api.routes.auth import get_current_user
 
@@ -76,6 +76,15 @@ def delete_department(
     db_dept = db.query(Department).filter(Department.id == id).first()
     if not db_dept:
         raise HTTPException(status_code=404, detail="Department not found")
+
+    # positions and employees must always belong to a department
+    has_positions = db.query(Position).filter(Position.department_id == id).first()
+    has_employees = db.query(Employee).filter(Employee.department_id == id).first()
+    if has_positions or has_employees:
+        raise HTTPException(
+            status_code=409,
+            detail="Cannot delete a department that still has positions or employees"
+        )
 
     db.delete(db_dept)
     db.commit()
